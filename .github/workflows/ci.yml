@@ -19,9 +19,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v7
-        with:
-          persist-credentials: false
+      # The repo has a gitlink (EDSR_Tensorflow) without a .gitmodules entry, which makes
+      # actions/checkout fail, so the sources are fetched with a plain clone instead.
+      - name: Clone repository
+        run: git clone --depth 1 --branch "$GITHUB_REF_NAME" "https://github.com/$GITHUB_REPOSITORY.git" .
       - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
