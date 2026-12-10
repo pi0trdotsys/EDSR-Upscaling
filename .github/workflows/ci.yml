@@ -23,7 +23,7 @@ jobs:
       # actions/checkout fail, so the sources are fetched with a plain clone instead.
       - name: Clone repository
         run: git clone --depth 1 --branch "$GITHUB_REF_NAME" "https://github.com/$GITHUB_REPOSITORY.git" .
-      - uses: actions/setup-python@v7
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
         with:
           python-version: '3.12'
       - name: Compile all Python files
