@@ -20,9 +20,14 @@ jobs:
     timeout-minutes: 10
     steps:
       # The repo has a gitlink (EDSR_Tensorflow) without a .gitmodules entry, which makes
-      # actions/checkout fail, so the sources are fetched with a plain clone instead.
-      - name: Clone repository
-        run: git clone --depth 1 --branch "$GITHUB_REF_NAME" "https://github.com/$GITHUB_REPOSITORY.git" .
+      # actions/checkout fail, so the sources are fetched with plain git instead. Fetching
+      # GITHUB_SHA works for pushes and for pull requests (where GITHUB_REF_NAME is "N/merge",
+      # which is not a branch and cannot be cloned).
+      - name: Fetch sources
+        run: |
+          git init -q .
+          git fetch -q --depth 1 "https://github.com/$GITHUB_REPOSITORY.git" "$GITHUB_SHA"
+          git checkout -q FETCH_HEAD
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
         with:
           python-version: '3.12'
