@@ -33,3 +33,5 @@ jobs:
           python-version: '3.12'
       - name: Compile all Python files
         run: python -m compileall -q .
+      - name: Every message is in Polish and English
+        run: python test_language.py

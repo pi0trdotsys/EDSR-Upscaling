@@ -80,7 +80,7 @@ Proof of concept, stabilny, zmiany są rzadkie. Znane ograniczenia:
 - Nie działa z OpenCV 5.
 - Nazwy plików i skala 4× są wpisane w kod.
 - Skrypt nie sprawdza, czy zdjęcie istnieje. Bez niego kończy się błędem OpenCV.
-- Komunikaty w konsoli są po polsku.
+- Komunikaty są po polsku w polskim systemie, a w każdym innym po angielsku. Język wymusisz przez `UPSCALING_LANG=pl` albo `UPSCALING_LANG=en`.
 
 ## Licencja
 
