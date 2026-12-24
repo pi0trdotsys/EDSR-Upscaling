@@ -22,7 +22,7 @@ Ordinary resizing makes a small photo bigger, but also blurry. This script runs 
 |:---:|:---:|
 | <img src="docs/screenshots/before.png" width="400" alt="Fragment of a 320×180 picture enlarged four times with ordinary interpolation: the edges of the trees and mountains are blurred"> | <img src="docs/screenshots/after.png" width="400" alt="The same fragment enlarged four times by the script: the edges of the trees and mountains are sharper"> |
 
-<img src="docs/screenshots/terminal.png" width="600" alt="Output of the script in a terminal: loading the photo and the model, processing, the saved file and the new resolution 1280x720">
+<img src="docs/screenshots/en/terminal.png" width="600" alt="Output of the script in a terminal: loading the photo and the model, processing, the saved file and the new resolution 1280x720">
 
 ## Features
 
@@ -80,7 +80,7 @@ Proof of concept, stable, with low activity. Known limitations:
 - It does not work with OpenCV 5.
 - The file names and the 4× scale are fixed in the code.
 - The script does not check whether the photo exists. Without it you get an OpenCV error.
-- Messages in the console are in Polish.
+- Messages are in Polish on a Polish system and in English on any other. `UPSCALING_LANG=pl` or `UPSCALING_LANG=en` overrides it.
 
 ## License
 
